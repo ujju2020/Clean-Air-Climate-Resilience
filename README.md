@@ -115,6 +115,23 @@ npx vite --port 3000
 ```
 *Frontend runs on `http://localhost:3000`.*
 
+### 4. Cloud Deployment (Zero-Cost Firebase Hosting)
+
+The platform is pre-configured for instant zero-cost hosting on **Firebase Hosting** (Google Cloud) or any static SPA host (Vercel / Netlify / GitHub Pages):
+
+```bash
+# 1. Build production static bundle
+npm run build
+
+# 2. Deploy live to Firebase Hosting
+firebase deploy
+# or using shortcut script
+npm run deploy
+```
+
+* **Live Demo**: [https://cleanair-brics.web.app](https://cleanair-brics.web.app)
+* **Configuration**: Pre-configured in [`firebase.json`](file:///c:/Users/Administration/Desktop/VibeCoding/Clean-Air-Climate-Resilience/firebase.json) (SPA rewrite rules & static `dist` target).
+
 ---
 
 ## 📁 Repository Structure
