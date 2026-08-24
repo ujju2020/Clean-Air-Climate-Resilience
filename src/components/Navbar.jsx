@@ -99,19 +99,29 @@ export default function Navbar({
         <div className="flex items-center gap-2">
           
           {/* Corridor Dropdown */}
-          <div className="relative hidden md:block">
+          <div className="relative">
             <select
               value={selectedCorridor.id}
               onChange={(e) => {
                 const found = corridors.find(c => c.id === e.target.value);
                 if (found) setSelectedCorridor(found);
               }}
-              className="bg-slate-900 text-slate-200 text-xs rounded-xl px-3 py-1.5 border border-slate-700/80 focus:outline-none focus:border-cyan-500 font-medium cursor-pointer"
+              className="bg-slate-900 text-slate-200 text-xs rounded-xl px-3 py-1.5 border border-slate-700/80 focus:outline-none focus:border-cyan-500 font-medium cursor-pointer max-w-[220px] sm:max-w-[280px] md:max-w-none truncate"
             >
-              {corridors.map(c => (
-                <option key={c.id} value={c.id}>
-                  {c.flag} {c.name} ({c.country})
-                </option>
+              {Object.entries(
+                corridors.reduce((acc, c) => {
+                  if (!acc[c.country]) acc[c.country] = { flag: c.flag, items: [] };
+                  acc[c.country].items.push(c);
+                  return acc;
+                }, {})
+              ).map(([country, group]) => (
+                <optgroup key={country} label={`${group.flag} ${country}`}>
+                  {group.items.map(c => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </div>

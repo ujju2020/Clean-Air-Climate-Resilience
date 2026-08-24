@@ -83,7 +83,7 @@ export default function FederatedDashboard() {
             Active Sovereign Nodes
             <Cpu className="w-4 h-4 text-purple-400" />
           </span>
-          <div className="text-2xl font-bold font-mono text-purple-400">5 / 5 BRICS</div>
+          <div className="text-2xl font-bold font-mono text-purple-400">{nodes.length} / {nodes.length} BRICS+</div>
           <span className="text-[10px] text-slate-500 font-mono">100% network consensus reached</span>
         </div>
 
