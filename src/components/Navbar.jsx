@@ -130,16 +130,16 @@ export default function Navbar({
           <button
             onClick={onOpenInteropModal}
             title={t.interoperability}
-            className="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs px-2.5 py-1.5 rounded-xl border border-slate-700/70 transition-all font-mono"
+            className="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs px-2.5 py-1.5 rounded-xl border border-slate-700/70 transition-all font-mono shrink-0 cursor-pointer"
           >
             <FileCode2 className="w-3.5 h-3.5 text-cyan-400" />
-            <span className="hidden sm:inline">BRICS Standard</span>
+            <span className="hidden md:inline">BRICS Standard</span>
           </button>
 
           {/* Citizen Photo Upload Button */}
           <button
             onClick={onOpenCitizenModal}
-            className="flex items-center gap-1.5 bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white text-xs px-3 py-1.5 rounded-xl shadow-md shadow-cyan-900/30 transition-all font-semibold"
+            className="flex items-center gap-1.5 bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white text-xs px-3 py-1.5 rounded-xl shadow-md shadow-cyan-900/30 transition-all font-semibold shrink-0 cursor-pointer whitespace-nowrap"
           >
             <Radio className="w-3.5 h-3.5 animate-pulse" />
             <span>{t.uploadReport}</span>
@@ -148,10 +148,10 @@ export default function Navbar({
           {/* Emergency Alert Button */}
           <button
             onClick={onOpenAlertModal}
-            className="flex items-center gap-1.5 bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white text-xs px-3 py-1.5 rounded-xl shadow-md shadow-rose-900/30 transition-all font-semibold"
+            className="flex items-center gap-1.5 bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white text-xs px-3 py-1.5 rounded-xl shadow-md shadow-rose-900/30 transition-all font-semibold shrink-0 cursor-pointer"
           >
             <AlertTriangle className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">{t.dispatchIntervention}</span>
+            <span className="hidden md:inline">{t.dispatchIntervention}</span>
           </button>
 
           {/* Multilingual Selector */}

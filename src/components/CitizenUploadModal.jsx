@@ -5,6 +5,7 @@
  */
 
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Upload, Camera, Cpu, CheckCircle2, ShieldCheck, AlertTriangle, Sparkles, MapPin, Loader2 } from 'lucide-react';
 import { BRICS_CORRIDORS } from '../data/mockData';
 
@@ -44,9 +45,14 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
     }
   };
 
+  const targetCorridor = BRICS_CORRIDORS.find(c => c.id === selectedCorridorId) || BRICS_CORRIDORS[0];
+
   const handleRunAiAnalysis = async () => {
     setIsAnalyzing(true);
     setAnalysisResult(null);
+
+    const baseLat = targetCorridor.center[0];
+    const baseLng = targetCorridor.center[1];
 
     // Call backend endpoint or client-side fallback
     try {
@@ -56,8 +62,8 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
         body: JSON.stringify({
           image: imagePreview,
           locationName,
-          lat: 28.6139 + (Math.random() - 0.5) * 0.4,
-          lng: 77.2090 + (Math.random() - 0.5) * 0.4
+          lat: baseLat + (Math.random() - 0.5) * 0.2,
+          lng: baseLng + (Math.random() - 0.5) * 0.2
         })
       });
       const data = await res.json();
@@ -70,9 +76,10 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
         setAnalysisResult({
           id: `cr-${Math.floor(1000 + Math.random() * 9000)}`,
           timestamp: "Just now",
+          corridorId: targetCorridor.id,
           locationName,
-          lat: 28.6139 + (Math.random() - 0.5) * 0.4,
-          lng: 77.2090 + (Math.random() - 0.5) * 0.4,
+          lat: baseLat + (Math.random() - 0.5) * 0.2,
+          lng: baseLng + (Math.random() - 0.5) * 0.2,
           imageUrl: imagePreview,
           aiAnalysis: {
             smokeDensityOpacity: "88.4%",
@@ -97,12 +104,12 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-      <div className="relative w-full max-w-2xl bg-[#0f172a] rounded-2xl border border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+  return createPortal(
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md isolate">
+      <div className="relative w-full max-w-2xl bg-slate-900 rounded-2xl border border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-slate-100">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/60">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 text-white">
               <Camera className="w-5 h-5" />
@@ -121,14 +128,14 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="p-6 overflow-y-auto space-y-5 flex-1">
+        <div className="p-6 overflow-y-auto space-y-5 flex-1 bg-slate-900">
           
           {/* Corridor Selection & Location */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
@@ -137,12 +144,22 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
               <select
                 value={selectedCorridorId}
                 onChange={(e) => setSelectedCorridorId(e.target.value)}
-                className="w-full bg-slate-900 text-slate-200 rounded-xl px-3 py-2 border border-slate-700 focus:outline-none focus:border-cyan-500 font-medium"
+                className="w-full bg-slate-950 text-slate-200 rounded-xl px-3 py-2 border border-slate-700 focus:outline-none focus:border-cyan-500 font-medium"
               >
-                {BRICS_CORRIDORS.map(c => (
-                  <option key={c.id} value={c.id}>
-                    {c.flag} {c.name} ({c.country})
-                  </option>
+                {Object.entries(
+                  BRICS_CORRIDORS.reduce((acc, c) => {
+                    if (!acc[c.country]) acc[c.country] = { flag: c.flag, items: [] };
+                    acc[c.country].items.push(c);
+                    return acc;
+                  }, {})
+                ).map(([country, group]) => (
+                  <optgroup key={country} label={`${group.flag} ${country}`}>
+                    {group.items.map(c => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
             </div>
@@ -155,7 +172,7 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
                   value={locationName}
                   onChange={(e) => setLocationName(e.target.value)}
                   placeholder="e.g. Ambala Stubble Belt Sector 4"
-                  className="w-full bg-slate-900 text-slate-200 rounded-xl pl-9 pr-3 py-2 border border-slate-700 focus:outline-none focus:border-cyan-500 font-medium text-xs"
+                  className="w-full bg-slate-950 text-slate-200 rounded-xl pl-9 pr-3 py-2 border border-slate-700 focus:outline-none focus:border-cyan-500 font-medium text-xs"
                 />
                 <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
               </div>
@@ -171,7 +188,7 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               
               {/* Image Preview & Upload Input */}
-              <div className="sm:col-span-2 relative group rounded-xl overflow-hidden border border-slate-700 bg-slate-900 h-44 flex items-center justify-center">
+              <div className="sm:col-span-2 relative group rounded-xl overflow-hidden border border-slate-700 bg-slate-950 h-44 flex items-center justify-center">
                 <img
                   src={imagePreview}
                   alt="Upload preview"
@@ -202,10 +219,10 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
                       setImagePreview(img.url);
                       setAnalysisResult(null);
                     }}
-                    className={`w-full text-left p-2 rounded-xl border text-xs flex items-center gap-2 transition-all ${
+                    className={`w-full text-left p-2 rounded-xl border text-xs flex items-center gap-2 transition-all cursor-pointer ${
                       imagePreview === img.url
                         ? 'border-cyan-500 bg-cyan-950/50 text-cyan-300'
-                        : 'border-slate-800 bg-slate-900/60 text-slate-400 hover:bg-slate-800'
+                        : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:bg-slate-800'
                     }`}
                   >
                     <img src={img.url} alt={img.title} className="w-8 h-8 rounded-lg object-cover" />
@@ -223,7 +240,7 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
               type="button"
               onClick={handleRunAiAnalysis}
               disabled={isAnalyzing}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 via-emerald-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white text-xs font-bold shadow-lg shadow-cyan-900/40 flex items-center justify-center gap-2 transition-all"
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-600 via-emerald-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white text-xs font-bold shadow-lg shadow-cyan-900/40 flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               {isAnalyzing ? (
                 <>
@@ -239,7 +256,7 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
             </button>
           ) : (
             /* AI Results Card */
-            <div className="bg-slate-900/90 rounded-xl p-4 border border-emerald-500/40 space-y-3 animate-fadeIn">
+            <div className="bg-slate-950 rounded-xl p-4 border border-emerald-500/40 space-y-3 animate-fadeIn">
               <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                 <span className="font-bold text-xs text-emerald-400 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4" />
@@ -251,21 +268,21 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                <div className="bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
                   <span className="text-[10px] text-slate-400 block">Classification:</span>
                   <span className="font-bold text-amber-400 truncate block">
                     {analysisResult.aiAnalysis.sourceClassification}
                   </span>
                 </div>
 
-                <div className="bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
                   <span className="text-[10px] text-slate-400 block">Smoke Opacity:</span>
                   <span className="font-bold text-rose-400 font-mono block">
                     {analysisResult.aiAnalysis.smokeDensityOpacity}
                   </span>
                 </div>
 
-                <div className="bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
                   <span className="text-[10px] text-slate-400 block">Est. Visual AQI:</span>
                   <span className="font-bold text-cyan-400 font-mono block">
                     {analysisResult.aiAnalysis.visualAQIEstimate}
@@ -283,7 +300,7 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-slate-800 bg-slate-900/80 flex items-center justify-between">
+        <div className="px-6 py-4 border-t border-slate-800 bg-slate-900 flex items-center justify-between">
           <span className="text-[11px] text-slate-400 flex items-center gap-1 font-mono">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
             Geotag & SHA-256 Validated
@@ -292,7 +309,7 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium"
+              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium cursor-pointer"
             >
               Cancel
             </button>
@@ -301,7 +318,7 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
               disabled={!analysisResult}
               className={`px-5 py-2 rounded-xl text-xs font-bold transition-all shadow-md ${
                 analysisResult
-                  ? 'bg-gradient-to-r from-emerald-600 to-cyan-600 text-white hover:from-emerald-500 hover:to-cyan-500 shadow-emerald-900/40'
+                  ? 'bg-gradient-to-r from-emerald-600 to-cyan-600 text-white hover:from-emerald-500 hover:to-cyan-500 shadow-emerald-900/40 cursor-pointer'
                   : 'bg-slate-800 text-slate-500 cursor-not-allowed'
               }`}
             >
@@ -311,6 +328,7 @@ export default function CitizenUploadModal({ isOpen, onClose, onSubmitReport }) 
         </div>
 
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
