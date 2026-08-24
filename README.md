@@ -39,12 +39,17 @@ Major BRICS cities monitor macro-level air quality but consistently miss **hyper
 ```
 
 ### 1. Interactive Spatial Command Center
-- **Corridor Heatmaps**: High-resolution spatial mapping across 5 primary BRICS corridors:
-  - 🇮🇳 **Indo-Gangetic Plain Corridor** (*India: NCR - Punjab - Haryana*)
-  - 🇧🇷 **ABC Metropolitan Corridor** (*Brazil: São Paulo - Santos Basin*)
-  - 🇨🇳 **Jing-Jin-Ji Economic Corridor** (*China: Beijing - Tianjin - Hebei*)
-  - 🇿🇦 **Highveld Mining Corridor** (*South Africa: Gauteng - Mpumalanga*)
-  - 🇷🇺 **Central Federal Industrial Corridor** (*Russia: Moscow Ring Belt*)
+- **BRICS & BRICS+ Corridor Heatmaps**: High-resolution spatial mapping across 15 economic corridors covering all 10 member states:
+  - 🇮🇳 **India**: *Indo-Gangetic Plain Corridor* & *Western Coastal Industrial Belt*
+  - 🇧🇷 **Brazil**: *ABC Industrial Metropolitan Corridor* & *Guanabara Bay Maritime Corridor*
+  - 🇨🇳 **China**: *Jing-Jin-Ji Economic Corridor* & *Pearl River Delta Megalopolis*
+  - 🇷🇺 **Russia**: *Central Federal Industrial Corridor* & *Ural Heavy Metallurgical Belt*
+  - 🇿🇦 **South Africa**: *Highveld Industrial & Mining Corridor* & *Vaal Triangle Heavy Industry Zone*
+  - 🇪🇬 **Egypt**: *Nile Delta & Greater Cairo Corridor*
+  - 🇪🇹 **Ethiopia**: *Addis Ababa Industrial Corridor*
+  - 🇮🇷 **Iran**: *Tehran Basin & Energy Corridor*
+  - 🇦🇪 **United Arab Emirates**: *Dubai & Abu Dhabi Coastal Corridor*
+  - 🇸🇦 **Saudi Arabia**: *Riyadh & Jubail Industrial Corridor*
 - **Satellite Overlay Layer Toggle**: Real-time switching between **Sentinel-5P TROPOMI NO2 Gas Columns**, **MODIS Stubble/Wildfire Thermal Detection**, and Base Cartography.
 - **Trans-Boundary Wind Plume Canvas**: Custom particle animation overlay visualizing wind velocity vectors and cross-border smog dispersion.
 - **Hotspot Source Pins**: Interactive markers classifying Agricultural Stubble Fires, Industrial Flares, Coal Plant Stacks, and Construction Dust with AI confidence ratings.
@@ -56,10 +61,10 @@ Major BRICS cities monitor macro-level air quality but consistently miss **hyper
   - Visual AQI Impact Estimation
   - Source Classification Confidence
   - SHA-256 & Geotag Validation Score
-- **Live Map Broadcasting**: Pins validated citizen reports directly onto the spatial command center map.
+- **Live Map Broadcasting**: Pins validated citizen reports directly onto the spatial command center map with dynamic corridor coordinate centering.
 
 ### 3. Privacy-Preserving Federated AI Network
-- **BRICS Federated Node Directory**: Real-time status for member nation nodes (India IIT Delhi, Brazil INPE, China Tsinghua, South Africa CSIR, Russia Roshydromet).
+- **10 BRICS+ Sovereign AI Nodes**: Real-time status for all member state nodes (India IIT Delhi, Brazil INPE, China Tsinghua, South Africa CSIR, Russia Roshydromet, Egypt Cairo Univ/EEAA, Ethiopia Addis Ababa Univ, Iran Sharif Univ, UAE MBZUAI, Saudi Arabia KAUST).
 - **Differential Privacy Defense**: Enforces differential privacy ($\epsilon = 0.5$) preventing raw location data leakage while exchanging gradient weights.
 - **Model Convergence Visualizer**: Recharts graph tracking global aggregated model accuracy (**96.2%**) versus single-nation baselines.
 
@@ -75,10 +80,11 @@ Major BRICS cities monitor macro-level air quality but consistently miss **hyper
 - **Rapid Intervention Dispatch**: Automated execution of emergency protocols (mobile smog cannon fleets, industrial load shedding, trans-boundary diplomatic advisories).
 - **Official BRICS Incident Report**: Print-ready PDF report exporter.
 - **GeoJSON-LD Payload Inspector**: Open environmental data standard schema viewer for seamless cross-nation interoperability.
+- **React Portal Modal Isolation**: Modals leverage React Portals (`createPortal` to `document.body`) with GPU stacking layer isolation (`z-[9999]`), ensuring crisp overlay rendering over Leaflet 3D maps.
 
 ### 6. Live IoT Telemetry & Multilingual Support
 - **Server-Sent Events (SSE)**: Express backend streaming live IoT sensor telemetry packets every 3 seconds to the bottom ticker bar.
-- **Multilingual Support**: Quick UI language toggle across BRICS languages (English `EN`, Português `PT`, Русский `RU`, हिन्दी `HI`, 中文 `ZH`).
+- **Multilingual Support**: Quick UI language toggle across BRICS languages (English `EN`, Português `PT`, Русский `RU`, हिन्दी `HI`, 中文 `ZH`, and Arabic `AR` 🇦🇪).
 
 ---
 
